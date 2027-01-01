@@ -29,6 +29,7 @@ body{line-height:1.6}
 body{padding-bottom:100px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 
+details{background:#f4f7fb;border-radius:12px;padding:10px;margin-top:8px}summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -200,10 +201,25 @@ $("profileBtn")?.addEventListener("click", () => showView("profile"));
 
 const streamSelect = $("streamSelect");
 const subjectList = $("subjectList");
+
+const historyLesson = `<h3>الملخص</h3><p>اندلعت الثورة في أول نوفمبر 1954 بقيادة جبهة التحرير الوطني، وتوسعت بهجومات الشمال القسنطيني، ثم نظمها مؤتمر الصومام. ردت فرنسا بالقمع والمشاريع العسكرية والإغراءات الاقتصادية، لكن الثورة استمرت حتى فرضت التفاوض ونالت الاستقلال.</p>
+<h3>التواريخ</h3><p>20 أوت 1955: هجومات الشمال القسنطيني<br>20 أوت 1956: مؤتمر الصومام<br>19 سبتمبر 1958: تأسيس الحكومة المؤقتة<br>11 ديسمبر 1960: مظاهرات شعبية<br>18 مارس 1962: اتفاقيات إيفيان (وقف إطلاق النار يوم 19)<br>5 جويلية 1962: الاستقلال</p>
+<h3>رد فعل الاستعمار</h3><p>القمع والمحتشدات، خطا موريس وشال المكهربان، مشروع قسنطينة (1958)، مخطط شال العسكري (1959).</p>
+<h3>المصطلحات</h3><p><b>المحتشدات:</b> معسكرات جُمع فيها السكان لعزلهم عن الثورة.<br><b>تقرير المصير:</b> حق الشعب في اختيار مستقبله السياسي.</p>
+<h3>اختبر نفسك</h3><details><summary>ما أهمية مؤتمر الصومام؟</summary><p>نظّم الثورة سياسياً وعسكرياً، وأنشأ هيئات قيادية (المجلس الوطني للثورة ولجنة التنسيق والتنفيذ)، وقسّم البلاد إلى ولايات منظمة.</p></details><details><summary>اذكر إجراءً فرنسياً عسكرياً وآخر اقتصادياً.</summary><p>عسكري: مخطط شال. اقتصادي: مشروع قسنطينة.</p></details>`;
+let defaultNotice = "";
+
 function openLesson(subject) {
+  const card = document.querySelector("#lessonView .content-card");
+  defaultNotice = defaultNotice || card.innerHTML;
+  card.innerHTML = defaultNotice;
   $("lessonSubject").textContent = subject;
   $("lessonTitle").textContent = `محتوى ${subject}`;
   $("lessonSummary").textContent = `سيتم تنظيم ${subject} إلى وحدات ودروس متسلسلة وفق البرنامج الرسمي. ستضاف الملخصات والأمثلة والتمارين بعد التحقق من مصادرها.`;
+  if (subject === "التاريخ والجغرافيا") {
+    $("lessonTitle").textContent = "العمل المسلح ورد فعل الاستعمار (1954-1962)";
+    card.innerHTML = historyLesson + '<p class="notice">راجع الدرس مع أستاذك أو الكتاب المدرسي.</p>';
+  }
   $("completeLessonBtn").dataset.subject = subject;
   showView("lesson");
 }
